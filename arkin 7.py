@@ -1,69 +1,41 @@
+def menu():
+    print("\n=== MENU ===")
+    print("1. A pangkat B")
+    print("2. Hitung Fibonacci")
+    print("0. Keluar")
+
+
 def pangkat():
-    bil = int(input("Masukkan suatu bilangan bulat: "))
-    p = int(input("Masukkan pangkat yang diinginkan: "))
+    a = int(input("Masukkan suatu bilangan bulat: "))
+    b = int(input("Masukkan pangkat yang diinginkan: "))
 
-    for i in range(1, p + 1):
-        hasil = bil ** i
-        print(f"Hasil {bil} pangkat {i} adalah {hasil}")
-
-
-from fractions import Fraction
-
-def hitung_pecahan():
-    print("Contoh: 2/3 + 5/8 - 13/21")
-
-    try:
-        a = Fraction(input("Masukkan pecahan pertama: "))
-        b = Fraction(input("Masukkan pecahan kedua: "))
-        c = Fraction(input("Masukkan pecahan ketiga: "))
-
-        hasil = a + b - c
-
-        print("Hasil =", hasil)
-        print("Desimal =", float(hasil))
-
-    except:
-        print("Input salah! Gunakan format a/b")
+    for i in range(1, b + 1):
+        hasil = a ** i
+        print(f"Hasil {a} pangkat {i} adalah {hasil}")
 
 
-def fibonacci():
+def deret():
     n = int(input("Masukkan jumlah N: "))
-    
-    a, b = 0, 1
-    print("Barisan Fibonacci:")
+
+    a, b = 1, 2
+    total = 0
+
     for i in range(n):
-        print(a, end=" ")
+        total += a / b
         a, b = b, a + b
-    print()
 
-
-def kali_n():
-    n = int(input("Masukkan angka: "))
-    batas = int(input("Sampai perkalian ke: "))
-
-    for i in range(1, batas + 1):
-        print(f"{n} x {i} = {n * i}")
+    print("Hasil deret:", total)
 
 
 while True:
-    print("\n=== MENU ===")
-    print("1. Pangkat Bilangan")
-    print("2. Hitung Pecahan")
-    print("3. Barisan Fibonacci")
-    print("4. Perkalian N")
-    print("0. Keluar")
+    menu()
+    pilihan = int(input("Masukkan pilihan: "))
 
-    pilihan = input("Pilih menu: ")
-
-    if pilihan == "1":
+    if pilihan == 1:
         pangkat()
-    elif pilihan == "2":
-        hitung_pecahan()
-    elif pilihan == "3":
-        fibonacci()
-    elif pilihan == "4":
-        kali_n()
-    elif pilihan == "0":
+    elif pilihan == 2:
+        deret()
+    elif pilihan == 0:
         print("Program selesai.")
         break
     else:
